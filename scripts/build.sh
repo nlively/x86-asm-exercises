@@ -7,13 +7,14 @@ mkdir -p build
 mkdir -p out
 
 if [ $# -lt 1 ]; then
-    echo "Usage: $0 <source.asm> [output_name]"
-    echo "Example: $0 hello.asm hello"
+    echo "Usage: $0 program"
+    echo "Example: $0 exponent"
+    echo "This will assume 'exponent.s' exists, and produce 'out/exponent'"
     exit 1
 fi
 
-SOURCE_FILE="$1"
-OUTPUT_NAME="${2:-${SOURCE_FILE%.asm}}"
+SOURCE_FILE="$1.s"
+OUTPUT_NAME="${2:-$1}"
 
 # Check if source file exists
 if [ ! -f "$SOURCE_FILE" ]; then

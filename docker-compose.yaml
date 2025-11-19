@@ -4,6 +4,8 @@ services:
   asm-dev:
     build: .
     platform: linux/amd64
+    environment:
+      - PATH=/scripts:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     container_name: x86-asm-dev
     volumes:
       - ./src:/workspace
